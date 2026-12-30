@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f7f9, #1c1e22);
+  --panel: light-dark(#fff, #26292e);
+  --line: light-dark(#d5d9e0, #3d424a);
+  --muted: light-dark(#5b6472, #a3abb8);
+  --focus: light-dark(#1d62d8, #7aa9ff);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; padding: 20px 24px 48px; max-width: 1120px; background: var(--bg); color: light-dark(#1b1f26, #e8eaee); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+h1 { margin: 0; font-size: 22px; }
+.spacer { flex: 1; }
+#status { min-height: 1.45em; margin: 6px 0; color: var(--muted); }
+button, select {
+  font: inherit; color: inherit; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 5px; padding: 4px 10px;
+}
+button:hover { border-color: var(--focus); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+input[type="color"] { width: 44px; height: 28px; padding: 2px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+[hidden] { display: none !important; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; align-items: start; }
+aside { position: sticky; top: 16px; }
+@media (max-width: 900px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  aside { position: static; order: -1; }
+}
+.note { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+#settings { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+fieldset { margin: 0; padding: 14px 16px; border: 0; min-width: 0; }
+fieldset + fieldset { border-top: 1px solid var(--line); }
+legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-weight: 600; }
+legend small { font-weight: 400; color: var(--muted); margin-inline-start: 8px; }
+.row { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 36px; }
+.row > .name { width: 110px; }
+.row label { display: inline-flex; align-items: center; gap: 7px; }
+output { min-width: 3.4em; font-variant-numeric: tabular-nums; }
+
+.tiles { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.tiles button { display: grid; gap: 6px; padding: 6px; text-align: center; font-size: 13px; }
+.tiles button[aria-pressed="true"] { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.sample { display: grid; place-content: center; height: 46px; border-radius: 3px; }
+
+/* Preview: a small drawing of a mail window. */
+#preview { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 12px; }
+#preview p { margin: 0; padding: 5px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#preview .body { display: grid; grid-template-columns: 32% 1fr; min-height: 260px; }
+#preview .right { display: grid; grid-template-rows: auto 1fr; min-width: 0; }

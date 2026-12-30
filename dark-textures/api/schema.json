@@ -1,0 +1,48 @@
+[
+  {
+    "namespace": "darkTextures",
+    "events": [
+      {
+        "name": "onSystemChanged",
+        "type": "function",
+        "description": "The system's colors changed, perhaps between light and dark."
+      }
+    ],
+    "functions": [
+      {
+        "name": "isSystemDark",
+        "type": "function",
+        "async": true,
+        "description": "Whether the operating system is set to dark, whatever theme is in use here.",
+        "parameters": []
+      },
+      {
+        "name": "loadCopy",
+        "type": "function",
+        "async": true,
+        "description": "Read the copy of the settings in the profile, or null if there is none.",
+        "parameters": []
+      },
+      {
+        "name": "apply",
+        "type": "function",
+        "async": true,
+        "description": "Replace the style sheet used in the program's own windows, and keep a copy of it and the settings in the profile.",
+        "parameters": [
+          { "name": "css", "type": "string" },
+          { "name": "config", "type": "any" },
+          {
+            "name": "texture",
+            "optional": true,
+            "type": "object",
+            "description": "The image the style sheet refers to, as chrome://dark-textures/content/<name>.",
+            "properties": {
+              "name": { "type": "string", "pattern": "^texture-[0-9a-f]+\\.svg$" },
+              "svg": { "type": "string" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

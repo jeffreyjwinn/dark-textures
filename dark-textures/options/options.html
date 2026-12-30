@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dark Textures</title>
+  <link rel="icon" href="../icons/icon.svg">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dark Textures</h1>
+    <span class="spacer"></span>
+    <button id="import">Import…</button>
+    <button id="export">Export…</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <input type="file" id="imageFile" accept="image/*" hidden>
+  </header>
+  <p id="status" role="status"></p>
+  <div class="columns">
+    <main id="settings"></main>
+    <aside>
+      <div id="preview" aria-label="Preview"></div>
+      <p class="note">The rest of the program changes along as you go.</p>
+    </aside>
+  </div>
+  <footer id="credits"></footer>
+</body>
+</html>

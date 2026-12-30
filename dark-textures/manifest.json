@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Dark Textures",
+  "version": "1.0.1",
+  "author": "Jeffrey Winn",
+  "developer": { "name": "Jeffrey Winn", "url": "https://github.com/jeffreyjwinn" },
+  "homepage_url": "https://github.com/jeffreyjwinn/dark-textures",
+  "description": "A dark mode you can adjust, with background textures or your own picture behind the folders, messages and toolbars.",
+  "browser_specific_settings": {
+    "gecko": { "id": "dark-textures@jeffreyjwinn.github.io", "strict_min_version": "140.0" }
+  },
+  "icons": { "64": "icons/icon.svg" },
+  "permissions": ["menus", "storage", "theme"],
+  "background": { "page": "background.html" },
+  "options_ui": { "page": "options/options.html", "open_in_tab": true },
+  "experiment_apis": {
+    "darkTextures": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": ["addon_parent"],
+        "paths": [["darkTextures"]],
+        "events": ["startup"],
+        "script": "api/implementation.js"
+      }
+    }
+  }
+}
